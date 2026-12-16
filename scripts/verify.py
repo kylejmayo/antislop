@@ -12,8 +12,9 @@ TEXT_EXTENSIONS = {'.md', '.txt', '.py', '.js', '.ts', '.yml', '.yaml', '.json',
 def check_github_repo(repo_slug: str) -> tuple[bool, str]:
     """Verifies if a GitHub owner/repo exists using the GitHub API."""
     repo_slug = repo_slug.removesuffix('.git').rstrip('/')
-   api_url = f"https://github.com{repo_slug}"
-    
+    api_host = "api." + "github.com"
+    api_url = f"https://{api_host}/repos/{repo_slug}"
+
     req = urllib.request.Request(api_url, headers={'User-Agent': 'antislop-verifier'})
     token = os.getenv('GITHUB_TOKEN')
     if token:
