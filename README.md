@@ -4,7 +4,15 @@
 
 `antislop` combines AI agent instructions (`SKILL.md` / `AGENTS.md`) with a zero-dependency Python verifier and GitHub Action to catch AI hallucinations before they ship.
 
-## Quick Setup (30 Seconds)
+## One-Line Install
+
+Run this command in the root folder of any project to add `antislop`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kylejmayo/antislop/main/install.sh | bash
+```
+
+## Manual Setup (30 Seconds)
 
 Copy these files into your project repository:
 1. `SKILL.md` & `AGENTS.md` (Teaches Claude Code, Cursor, and Copilot to verify links first)
